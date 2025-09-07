@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+    
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+    <title>BOOTING</title>
+    <meta name="description" content="" />
+    <link rel="icon" href="assets/icon/iconnn.png">
+    <link rel="stylesheet" href="assets1/fonts/boxicons.css" />
+    <link rel="stylesheet" href="assets1/css/core.css" class="template-customizer-core-css" />
+    <link rel="stylesheet" href="assets1/css/dataTables.bootstrap5.min.css">
+    <link rel="stylesheet" href="assets1/css/theme-default.css" class="template-customizer-theme-css" />
+    <script type="text/javascript" src="assets1/css/bootstrap.js"></script>
+    <link href="assets1/font-awesome/css/font-awesome.min.css" rel="stylesheet">
+    <link href="assets/font.css" rel="stylesheet">
+<head>
+  <meta charset="UTF-8">
+  <title>Booting...</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      flex-direction: column;
+      font-family: "Courier New", monospace;
+    }
+
+    /* Boot Logo Animasi */
+    .logo {
+      font-size: 40px;
+      font-weight: bold;
+      opacity: 0;
+      animation: fadeInOut 10s forwards;
+      color: #00a2ff;
+      text-shadow: 2px 2px 5px #fff;
+    }
+    @keyframes fadeInOut {
+      0% { opacity: 0; }
+      20% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    /* Loading bar */
+    .loading-bar {
+      margin-top: 20px;
+      width: 300px;
+      height: 20px;
+      border: 2px solid white;
+      overflow: hidden;
+    }
+    .progress {
+      height: 100%;
+      width: 0%;
+      background: white;
+      animation: load  10s linear forwards;
+    }
+    @keyframes load {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+
+    /* Login screen */
+    .login-screen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      width: 100%;
+      background: url("https://wallpapers.com/images/hd/windows-xp-bliss-4k-lu0cft1l7sefyw3c.jpg") no-repeat center center;
+      background-size: cover;
+    }
+    .login-box {
+      background: rgba(0,0,0,0.6);
+      padding: 20px 40px;
+      border-radius: 10px;
+      text-align: center;
+      color: white;
+      box-shadow: 0 0 20px rgba(0,255,255,0.5);
+    }
+    .login-box h2 {
+      margin: 0 0 15px;
+      font-family: "Segoe UI", sans-serif;
+    }
+    input {
+      padding: 10px;
+      margin: 10px 0;
+      width: 200px;
+      border: none;
+      border-radius: 5px;
+      text-align: center;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px 20px;
+      background: #00a2ff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    button:hover {
+      background: #007acc;
+    }
+    .error {
+      color: #ff5555;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="boot-screen">
+    <div class="logo">Windows Loading</div>
+    <div><h4>SEBELUM MULAI KLIK F11 DULU DI KEYBOARD</h4></div>
+    <div class="loading-bar">
+      <div class="progress"></div>
+    </div>
+  </div>
+
+  <div class="login-screen">
+    <div class="login-box">
+      <h2>Masukkan PIN</h2>
+      <input type="password" id="idpin" placeholder="******" autofocus/>
+      <br>
+      <span><h6>masukin 6 angka yang kamu inget yaaa :D</h6></span>
+
+      <button onclick="checkPIN()">Login</button>
+      <div class="error" id="errorMsg"></div>
+    </div>
+  </div>
+
+  <!-- Sound -->
+  <audio id="startupSound" src="https://www.myinstants.com/media/sounds/windows-xp-startup.mp3"></audio>
+
+  <script>
+    // Setelah boot selesai, login brow
+    setTimeout(() => {
+      document.querySelector('.boot-screen').style.display = 'none';
+      document.querySelector('.login-screen').style.display = 'flex';
+    }, 10000); 
+
+      window.onload = function() {
+    document.getElementById("idpin").focus();
+  };
+
+  // agar login bisa di enter
+  document.getElementById("idpin").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+      event.preventDefault(); // cegah reload default
+      checkPIN(); // panggil fungsi login
+    }
+  });
+  // --------------------
+
+
+    function checkPIN() {
+      const pin = document.getElementById("idpin").value;
+      const errorMsg = document.getElementById("errorMsg");
+
+      if (pin === "071018") { 
+        errorMsg.textContent = "";
+        document.getElementById("startupSound").play();
+        setTimeout(() => {
+          window.location.href = "error.html"; 
+        }, 2000); // delay sound 
+      } else {
+        errorMsg.textContent = "salah sengg, coba lagi yang lain 😍";
+      }
+
+    }
+  </script>
+      <!-- / Layout wrapper -->
+      <script src="assets1/libs/jquery/jquery.js"></script>
+      <script src="assets1/libs/popper/popper.js"></script>
+      <script src="assets1/js/bootstrap.js"></script>
+      <script src="assets1/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+      <script src="assets1/js/menu.js"></script>
+  
+      <script src="assets1/js/jquery-3.7.0.js"></script>
+      <script src="assets1/js/jquery.dataTables.min.js"></script>
+      <script src="assets1/js/dataTables.bootstrap5.min.js"></script>
+      <script src="assets1/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+  <title>Aya Gift</title>
+  <meta name="description" content="" />
+  <link rel="icon" href="tiup.gif">
+  <link rel="stylesheet" href="assets1/fonts/boxicons.css" />
+  <link rel="stylesheet" href="assets1/css/core.css" class="template-customizer-core-css" />
+  <link rel="stylesheet" href="assets1/css/dataTables.bootstrap5.min.css">
+  <link rel="stylesheet" href="assets1/css/theme-default.css" class="template-customizer-theme-css" />
+  <link href="assets1/font-awesome/css/font-awesome.min.css" rel="stylesheet">
+  <link href="assets/font.css" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: url("assets/wpp.png") center/cover no-repeat;
+      /* background: #000080; */
+      /* background: bisque */
+      /* font-family: "MS Sans Serif", sans-serif; */
+      font-family: 'Pixelify Sans', sans-serif;
+      color: black;
+      overflow: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("assets/wpp.png") center/cover no-repeat;
+      filter: blur(4px) brightness(0.8);
+      z-index: -1;
+    }
+
+
+    /* Boot screen */
+    #boot {
+      position: fixed;
+      inset: 0;
+      background: black;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-size: 20px;
+      z-index: 2000;
+    }
+
+    #bootBar {
+      width: 300px;
+      height: 20px;
+      border: 2px solid white;
+      margin-top: 20px;
+    }
+
+    #bootFill {
+      width: 0%;
+      height: 100%;
+      background: white;
+    }
+
+    /* Desktop icons */
+    #desktop {
+      display: none;
+      padding: 20px;
+    }
+
+    .icon {
+      width: 10px;
+      text-align: center;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+      cursor: pointer;
+      margin: 15px;
+      display: inline-block;
+      color: white;
+    }
+
+    .icon img {
+      width: 70px;
+      height: 70px;
+      margin-bottom: 5px;
+    }
+
+    /* Custom Windows */
+    .window {
+      display: none;
+      position: absolute;
+      top: 125px;
+      left: 590px;
+      width: 400px;
+      background: white;
+      border: 1px solid #706e6e;
+      box-shadow: 2px 2px 4px #363535;
+      z-index: 100;
+    }
+
+    .music-window {
+      display: none;
+      position: absolute;
+      top: 30px;
+      left: 120px;
+      width: 400px;
+      background: white;
+      border: 1px solid #706e6e;
+      box-shadow: 2px 2px 4px #363535;
+      z-index: 100;
+    }
+
+    .birthdaytext-window {
+      display: none;
+      position: absolute;
+      top: 190px;
+      left: 120px;
+      width: 400px;
+      background: white;
+      border: 1px solid #706e6e;
+      box-shadow: 2px 2px 4px #363535;
+      z-index: 100;
+    }
+
+    .gallery-window {
+      display: none;
+      position: absolute;
+      top: 60px;
+      left: 1070px;
+      width: 400px;
+      background: white;
+      border: 1px solid #706e6e;
+      box-shadow: 2px 2px 4px #363535;
+      z-index: 100;
+    }
+
+    .vid-window {
+      display: none;
+      position: absolute;
+      top: 50px;
+      left: 1070px;
+      width: 400px;
+      background: white;
+      border: 1px solid #706e6e;
+      box-shadow: 2px 2px 4px #363535;
+      z-index: 100;
+    }
+
+    .window-header {
+      background: #000080;
+      color: white;
+      padding: 4px;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    .window-buttons {
+      display: flex;
+      gap: 2px;
+    }
+
+    .window-buttons button {
+      width: 20px;
+      height: 20px;
+      border: 1px solid #000;
+      background: #c0c0c0;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .title-bar {
+      background: rgb(0, 140, 227);
+      color: white;
+      padding: 5px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: move;
+    }
+
+    .title-buttons button {
+      background: #e8e8e8;
+      /* border: 1px solid #000; */
+      width: 25px;
+      height: 25px;
+      font-weight: bold;
+      margin-left: 3px;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .window-content {
+      padding: 15px;
+      background: white;
+      color: black;
+      min-height: 530px;
+    }
+
+    .window-content-candle {
+      padding: 15px;
+      background: white;
+      color: black;
+      min-height: 450px;
+    }
+
+    .window-content-music {
+      padding: 15px;
+      background: white;
+      color: black;
+      min-height: 200;
+    }
+
+    /* Taskbar */
+    #taskbar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 35px;
+      /* background: #c0c0c0; */
+      background: white;
+      border-top: 2px solid #808080;
+      font-color: black;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 15px;
+      font-size: 15px;
+      z-index: 5000;
+    }
+
+    #clock {
+      font-weight: bold;
+    }
+
+    .taskbar-button {
+      background: rgb(65, 220, 255);
+      border: 1px solid #555;
+      border-radius: 10px;
+      margin-right: 5px;
+      padding: 3px 10px;
+      cursor: pointer;
+      font-color: white;
+    }
+  </style>
+
+</head>
+
+<body>
+  <!-- Booting screen -->
+  <div id="boot">
+    <h2>Starting Aya's Windows ...</h2>
+    <div id="bootBar">
+      <div id="bootFill"></div>
+    </div>
+  </div>
+
+  <audio id="bootMusic">
+    <source src="assets/lagu2.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Desktop -->
+  <div id="desktop" class="container-fluid">
+    <!-- INI ICON YANG ADA DI DESKTOPNYA -->
+    <div class="row">
+      <div class="col-auto icon" onclick="openWindow('musicWindow')">
+        <img src="assets/icon/musical-notes.png" />
+        <span class="fs-4">Music</span>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-auto icon" onclick="openWindow('msgWindow')">
+        <img src="assets/icon/notepad.png" />
+        <span class="fs-4">Notes</span>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-auto icon" onclick="openWindow('galleryWindow')">
+        <img src="assets/icon/picture.png" />
+        <span class="fs-4">Gallery</span>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-auto icon" onclick="openWindow('vidWindow')">
+        <img src="assets/icon/vid.png" />
+        <span class="fs-4">Video</span>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-auto icon" onclick="openWindow('cakeWindow')">
+        <img src="assets/icon/image.png" />
+        <span class="fs-4">Cake</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Cake Window -->
+  <div id="cakeWindow" class="window">
+    <div class="title-bar" onmousedown="dragStart(event, 'cakeWindow')">
+      <span>CAKE</span>
+      <div class="title-buttons">
+        <button onclick="minimizeWindow('cakeWindow')">_</button>
+        <button onclick="maximizeWindow('cakeWindow')">▭</button>
+        <button onclick="closeWindow('cakeWindow')">X</button>
+      </div>
+    </div>
+    <div class="window-content-candle text-center">
+      <h4>AYO TIUP LILIN SAYANG🎂</h4>
+      <img id="candle" src="tiupp.gif" width="380"
+        style="position:absolute;top: 44%;left: 50%;transform: translate(-50%, -50%);" class="d-block mx-auto mb-3">
+      <div style="position:absolute;top: 79%;left: 50%;transform: translate(-50%, -50%);">
+        <p>
+        <h5>Dont forget to make a wish sayangggg...</h5>
+        </p>
+        <button class="btn btn-danger" onclick="blowCandle()">Tiup Lilin</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Message Window -->
+  <div id="msgWindow" class="birthdaytext-window">
+    <div class="title-bar" onmousedown="dragStart(event, 'msgWindow')">
+      <span>NOTES</span>
+      <div class="title-buttons">
+        <button onclick="minimizeWindow('msgWindow')">_</button>
+        <button onclick="maximizeWindow('msgWindow')">▭</button>
+        <button onclick="closeWindow('msgWindow')">X</button>
+      </div>
+    </div>
+    <div class="window-content">
+      <textarea readonly class="form-control" rows="6">
+        Hai Ayaaaa💕
+        Selamat ulang tahunnn ayaaaaa
+
+        sehat selalu dan bahagia terus yaaa, semoga semua impianmu bisa kejadian satu per satu! 
+        Aku tahu kamu bisa, karena aku liat sendiri gimana kamu selalu usaha.
+
+        allhamdulilah yaaa, tahun ini aku masih diposisi yang sama untuk ngerayain hari kamu. 
+        kamu tetap jadi favoritku dari awal sampai sekarang (walaupun kamu jadi lebih tua dari aku).
+        maaf yaaa, kalau tahun ini masih ga bisa ada disamping kamu, tapi tenang aku sengaja buat ini biar hari kamu tetep aku rayakan wkwkwkwk
+
+        Makasih yaaa udah jadi kamu, yang ngga cuma cantik, lucu dan ngeselin, tapi juga selalu ada buat aku.
+        WISH U ALL THE BEST SAYANG ❤️
+      </textarea>
+    </div>
+  </div>
+
+  <!-- Music Window -->
+  <div id="musicWindow" class="music-window">
+    <div class="title-bar" onmousedown="dragStart(event, 'musicWindow')">
+      <span>MUSIC</span>
+      <div class="title-buttons">
+        <!-- <button onclick="minimizeWindow('musicWindow')">_</button>
+        <button onclick="maximizeWindow('musicWindow')">▭</button> -->
+        <button onclick="closeWindow('musicWindow')">X</button>
+      </div>
+    </div>
+    <div class="window-content-music text-center">
+      <audio controls autoplay class="w-100">
+        <source src="assets/lagu2.mp3" type="audio/mpeg">
+      </audio>
+      <h6>~SERTA MULIA</h6>
+
+    </div>
+  </div>
+
+  <!-- Gallery Window with Bootstrap Carousel -->
+  <div id="galleryWindow" class="gallery-window">
+    <div class="title-bar" onmousedown="dragStart(event, 'galleryWindow')">
+      <span>GALLERY</span>
+      <div class="title-buttons">
+        <button onclick="minimizeWindow('galleryWindow')">_</button>
+        <button onclick="maximizeWindow('galleryWindow')">▭</button>
+        <button onclick="closeWindow('galleryWindow')">X</button>
+      </div>
+    </div>
+    <div class="window-content">
+      <div id="galleryCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          <div class="carousel-item active  ">
+            <img src="assets/ayaslide/a1.jpg" class="d-block w-100 rounded shadow">
+          </div>
+          <div class="carousel-item ">
+            <img src="assets/ayaslide/a2.jpg" class="d-block w-100 rounded shadow">
+          </div>
+          <div class="carousel-item ">
+            <img src="assets/ayaslide/a3.jpg" class="d-block w-100 rounded shadow">
+          </div>
+          <div class="carousel-item ">
+            <img src="assets/ayaslide/a4.jpg" class="d-block w-100 rounded shadow">
+          </div>
+          <div class="carousel-item ">
+            <img src="assets/ayaslide/a5.jpg" class="d-block w-100 rounded shadow">
+          </div>
+          <div class="carousel-item ">
+            <img src="assets/ayaslide/a6.jpg" class="d-block w-100 rounded shadow">
+          </div>
+          <div class="carousel-item ">
+            <img src="assets/ayaslide/a7.jpg" class="d-block w-100 rounded shadow">
+          </div>
+          <div class="carousel-item ">
+            <img src="assets/ayaslide/a8.jpg" class="d-block w-100 rounded shadow">
+          </div>
+          <div class="carousel-item ">
+            <img src="assets/ayaslide/a9.jpg" class="d-block w-100 rounded shadow">
+          </div>
+          <div class="carousel-item ">
+            <img src="assets/ayaslide/a10.jpg" class="d-block w-100 rounded shadow">
+          </div>
+          <div class="carousel-item ">
+            <img src="assets/ayaslide/a11.jpg" class="d-block w-100 rounded shadow">
+          </div>
+          <!-- <div class="carousel-item ">
+            <img src="assets/ayaslide/a12.jpg" class="d-block w-100 rounded shadow">
+          </div>
+          <div class="carousel-item ">
+            <img src="assets/ayaslide/a13.jpg" class="d-block w-100 rounded shadow">
+          </div> -->
+          <div class="carousel-item ">
+            <img src="assets/ayaslide/a14.jpg" class="d-block w-100 rounded shadow">
+          </div>
+          <div class="carousel-item ">
+            <img src="assets/ayaslide/a15.jpg" class="d-block w-100 rounded shadow">
+          </div>
+          <!-- <div class="carousel-item ">
+            <img src="assets/ayaslide/a16.jpg" class="d-block w-100 rounded shadow">
+          </div> -->
+          <div class="carousel-item ">
+            <img src="assets/ayaslide/a17.jpg" class="d-block w-100 rounded shadow">
+          </div>
+          <div class="carousel-item ">
+            <img src="assets/ayaslide/aya10.jpg" class="d-block w-100 rounded shadow">
+          </div>
+          <div class="carousel-item ">
+            <img src="assets/ayaslide/aya1.jpg" class="d-block w-100 rounded shadow">
+          </div>
+          <div class="carousel-item">
+            <img src="assets/ayaslide/aya2.jpg" class="d-block w-100 rounded shadow">
+          </div>
+          <div class="carousel-item">
+            <img src="assets/ayaslide/aya3.jpg" class="d-block w-100 rounded shadow">
+          </div>
+          <div class="carousel-item">
+            <img src="assets/ayaslide/aya4.jpg" class="d-block w-100 rounded shadow">
+          </div>
+          <div class="carousel-item">
+            <img src="assets/ayaslide/aya5.jpg" class="d-block w-100 rounded shadow">
+          </div>
+          <div class="carousel-item">
+            <img src="assets/ayaslide/aya6.jpg" class="d-block w-100 rounded shadow">
+          </div>
+          <div class="carousel-item">
+            <img src="assets/ayaslide/aya7.jpg" class="d-block w-100 rounded shadow">
+          </div>
+          <div class="carousel-item">
+            <img src="assets/ayaslide/aya8.jpg" class="d-block w-100 rounded shadow">
+          </div>
+          <div class="carousel-item">
+            <img src="assets/ayaslide/aya9.jpg" class="d-block w-100 rounded shadow">
+          </div>
+
+          <!-- <div class="carousel-item">
+            <video class="w-100 rounded shadow" controls>
+              <source src="assets/ayaslide/clip1.mp4" type="video/mp4">
+            </video>
+          </div> -->
+
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#galleryCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#galleryCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="vidWindow" class="vid-window">
+  <div class="title-bar" onmousedown="dragStart(event, 'vidWindow')">
+    <span>VIDEO</span>
+    <div class="title-buttons">
+      <button onclick="minimizeWindow('vidWindow')">_</button>
+      <button onclick="maximizeWindow('vidWindow')">▭</button>
+      <button onclick="closeWindow('vidWindow')">X</button>
+    </div>
+  </div>
+
+  <div class="window-content">
+    <!-- carousel start -->
+    <div id="vidCarousel" class="carousel slide" data-bs-ride="false" data-bs-interval="false">
+      
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <video class="w-100 rounded shadow" controls>
+            <source src="assets/ayaslide/clip1.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="carousel-item">
+          <video class="w-100 rounded shadow" controls>
+            <source src="assets/ayaslide/clip.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+
+      <!-- tombol navigasi -->
+      <button class="carousel-control-prev" type="button" data-bs-target="#vidCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#vidCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+
+    </div>
+    <!-- carousel end -->
+  </div>
+</div>
+
+  </div>
+
+  <!-- Taskbar -->
+  <div id="taskbar">
+    <!-- <img src="assets/icon/winss.png" width="10px" alt=""> -->
+    <div style="font-color:black">
+      <img src="assets/icon/winss.png" width="30px" alt="">
+      Start
+    </div>
+    <div id="taskButtons"></div>
+    <div id="clock">00:00</div>
+  </div>
+  <!-- <div id="taskbar">
+    <div>Start</div>
+    <div id="clock">00:00</div>
+  </div> -->
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Boot screen
+    // let progress = 0;
+    // let bootFill = document.getElementById("bootFill");
+    // let boot = document.getElementById("boot");
+    // let desktop = document.getElementById("desktop");
+    // let bootInterval = setInterval(() => {
+    //   progress += 5;
+    //   bootFill.style.width = progress + "%";
+    //   if (progress >= 100) {
+    //     clearInterval(bootInterval);
+    //     boot.style.display = "none";
+    //     desktop.style.display = "block";
+    //   }
+    // }, 200);
+    let progress = 0;
+    let bootFill = document.getElementById("bootFill");
+    let boot = document.getElementById("boot");
+    let desktop = document.getElementById("desktop");
+
+    let bootInterval = setInterval(() => {
+      progress += 5;
+      bootFill.style.width = progress + "%";
+
+      if (progress >= 100) {
+        clearInterval(bootInterval);
+        boot.style.display = "none";
+        desktop.style.display = "block";
+
+        // >>> auto buka jendela musik begitu desktop muncul
+        openWindow('musicWindow');
+      }
+    }, 200);
+
+
+    // Open/Close windows
+    function openWindow(id) {
+      let win = document.getElementById(id);
+      win.style.display = "block";
+      addTaskbarButton(id);
+    }
+    function closeWindow(id) {
+      document.getElementById(id).style.display = "none";
+      removeTaskbarButton(id);
+    }
+    function minimizeWindow(id) {
+      document.getElementById(id).style.display = "none";
+    }
+    function maximizeWindow(id) {
+      let win = document.getElementById(id);
+      if (win.classList.contains("fullscreen")) {
+        win.style.top = "100px";
+        win.style.left = "100px";
+        win.style.width = "500px";
+        win.style.height = "auto";
+        win.classList.remove("fullscreen");
+      } else {
+        win.style.top = "0";
+        win.style.left = "0";
+        win.style.width = "100%";
+        win.style.height = "calc(100% - 35px)";
+        win.classList.add("fullscreen");
+      }
+    }
+
+    // Taskbar buttons
+    function addTaskbarButton(id) {
+      if (document.getElementById("btn-" + id)) return;
+      let btn = document.createElement("button");
+      btn.textContent = id.replace("Window", "");
+      btn.className = "taskbar-button";
+      btn.id = "btn-" + id;
+      btn.onclick = () => {
+        let win = document.getElementById(id);
+        if (win.style.display === "none") {
+          win.style.display = "block";
+        } else {
+          win.style.display = "none";
+        }
+      };
+      document.getElementById("taskButtons").appendChild(btn);
+    }
+    function removeTaskbarButton(id) {
+      let btn = document.getElementById("btn-" + id);
+      if (btn) btn.remove();
+    }
+
+    // Candle
+    function blowCandle() {
+      document.getElementById("candle").src = "tiupp.gif";
+      candle.src = candle.src; // reload GIF biar mulai lagi
+      alert("TIUPPP YANG BENER");
+      alert("TUKAN BOONG LAGI, KLIK OKE SEMBARI MANYUNNN😋");
+      alert("NAHHH GITU DONG WKWKWKWK");
+      alert("HAIII CANTIKKKK");
+      alert("SELAMAT ULANG TAHUN YAAAA");
+      alert("PANJANG UMUR DAN SEHAT SELALU");
+      alert("LOVE UUUU BANYAK BANYAK❤️❤️❤️");
+      alert("❤️");
+      alert("❤️❤️");
+      alert("❤️❤️❤️");
+      alert("DAHHHH AHH, KLIK F11 LAGI DIKEYBOARDNYA YAAAA. BIAR GA PANIK LAPTOPNYA RUSAK WKWKWKWKWK");
+    }
+
+    // Clock
+    function updateClock() {
+      let now = new Date();
+      let h = String(now.getHours()).padStart(2, "0");
+      let m = String(now.getMinutes()).padStart(2, "0");
+      document.getElementById("clock").textContent = h + ":" + m;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // Drag Windows
+    let dragData = null;
+    function dragStart(e, id) {
+      let win = document.getElementById(id);
+      dragData = { el: win, offsetX: e.clientX - win.offsetLeft, offsetY: e.clientY - win.offsetTop };
+      document.onmousemove = dragMove;
+      document.onmouseup = dragEnd;
+    }
+    function dragMove(e) {
+      if (!dragData) return;
+      dragData.el.style.left = (e.clientX - dragData.offsetX) + "px";
+      dragData.el.style.top = (e.clientY - dragData.offsetY) + "px";
+    }
+    function dragEnd() {
+      dragData = null;
+      document.onmousemove = null;
+      document.onmouseup = null;
+    }
+  </script>
+
+  <!-- / Layout wrapper -->
+  <script src="assets1/libs/jquery/jquery.js"></script>
+  <script src="assets1/libs/popper/popper.js"></script>
+  <script src="assets1/js/bootstrap.js"></script>
+  <script src="assets1/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+  <script src="assets1/js/menu.js"></script>
+
+  <script src="assets1/js/jquery-3.7.0.js"></script>
+  <script src="assets1/js/jquery.dataTables.min.js"></script>
+  <script src="assets1/js/dataTables.bootstrap5.min.js"></script>
+  <script src="assets1/js/app.js"></script>
+</body>
+
+</html>
